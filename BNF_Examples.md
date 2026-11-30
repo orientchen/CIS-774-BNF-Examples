@@ -85,7 +85,47 @@ Rightmost derivation:
 => A = B + C * A
 ```
 
-Both derivations give the same grouping: `B + (C * A)`. The grammar in Example 3.2 is unambiguous but does not generally enforce conventional operator precedence.
+Parse tree for the leftmost derivation:
+
+```text
+<assign>
+├── <id>
+│   └── A
+├── =
+└── <expr>
+    ├── <id>
+    │   └── B
+    ├── +
+    └── <expr>
+        ├── <id>
+        │   └── C
+        ├── *
+        └── <expr>
+            └── <id>
+                └── A
+```
+
+Parse tree for the rightmost derivation:
+
+```text
+<assign>
+├── <id>
+│   └── A
+├── =
+└── <expr>
+    ├── <id>
+    │   └── B
+    ├── +
+    └── <expr>
+        ├── <id>
+        │   └── C
+        ├── *
+        └── <expr>
+            └── <id>
+                └── A
+```
+
+Both derivations produce identical parse trees, corresponding to `B + (C * A)`. The grammar is unambiguous because its production rules uniquely determine the parse tree of every valid statement, but it does not generally enforce conventional operator precedence.
 
 ### Limitation: `B = (A * B) + (C * B)`
 
