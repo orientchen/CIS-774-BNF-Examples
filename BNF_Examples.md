@@ -328,6 +328,58 @@ Rightmost derivation:
 => A = B + C * A
 ```
 
+Parse tree for the leftmost derivation:
+
+```text
+<assign>
+├── <id>
+│   └── A
+├── =
+└── <expr>
+    ├── <expr>
+    │   └── <term>
+    │       └── <factor>
+    │           └── <id>
+    │               └── B
+    ├── +
+    └── <term>
+        ├── <term>
+        │   └── <factor>
+        │       └── <id>
+        │           └── C
+        ├── *
+        └── <factor>
+            └── <id>
+                └── A
+```
+
+Parse tree for the rightmost derivation:
+
+```text
+<assign>
+├── <id>
+│   └── A
+├── =
+└── <expr>
+    ├── <expr>
+    │   └── <term>
+    │       └── <factor>
+    │           └── <id>
+    │               └── B
+    ├── +
+    └── <term>
+        ├── <term>
+        │   └── <factor>
+        │       └── <id>
+        │           └── C
+        ├── *
+        └── <factor>
+            └── <id>
+                └── A
+```
+
+Both derivations produce identical parse trees, corresponding to `B + (C * A)`.
+
 The unsuccessful attempt in the notes starts with `<expr> => <term>` and then tries to introduce an unparenthesized addition. A `<term>` cannot generate that addition, so the derivation must instead begin with `<expr> => <expr> + <term>`.
 
 Multiplication has higher precedence than addition. Both operators are left-associative in this grammar.
