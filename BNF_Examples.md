@@ -104,7 +104,7 @@ Grammar 3.2 cannot generate this statement. The left operand of `+` must be an `
 
 ### Example: `A = B + C * A`
 
-First leftmost derivation:
+Leftmost derivation:
 
 ```text
 <assign>
@@ -120,19 +120,19 @@ First leftmost derivation:
 => A = B + C * A
 ```
 
-Second leftmost derivation:
+Rightmost derivation:
 
 ```text
 <assign>
 => <id> = <expr>
-=> A = <expr>
-=> A = <expr> * <expr>
-=> A = <expr> + <expr> * <expr>
-=> A = <id> + <expr> * <expr>
-=> A = B + <expr> * <expr>
-=> A = B + <id> * <expr>
-=> A = B + C * <expr>
-=> A = B + C * <id>
+=> <id> = <expr> * <expr>
+=> <id> = <expr> * <id>
+=> <id> = <expr> * A
+=> <id> = <expr> + <expr> * A
+=> <id> = <expr> + <id> * A
+=> <id> = <expr> + C * A
+=> <id> = <id> + C * A
+=> <id> = B + C * A
 => A = B + C * A
 ```
 
@@ -168,7 +168,7 @@ Second interpretation: `(B + C) * A`.
     └── <expr> → <id> → A
 ```
 
-The grammar is ambiguous because the same string has two distinct parse trees.
+The leftmost and rightmost derivations shown here generate the same string but produce two distinct parse trees. Therefore, the grammar is ambiguous. The ambiguity is established by the different parse trees, not merely by using different derivation strategies.
 
 ### Example: `B = (A * B) + (C * B)`
 
