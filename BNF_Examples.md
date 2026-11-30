@@ -208,7 +208,7 @@ Second interpretation: `(B + C) * A`.
     └── <expr> → <id> → A
 ```
 
-The leftmost and rightmost derivations shown here generate the same string but produce two distinct parse trees. Therefore, the grammar is ambiguous. The ambiguity is established by the different parse trees, not merely by using different derivation strategies.
+The leftmost and rightmost derivations generate the same statement but produce two distinct parse trees. Therefore, the grammar is ambiguous.
 
 ### Example: `B = (A * B) + (C * B)`
 
