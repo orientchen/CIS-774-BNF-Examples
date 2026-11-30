@@ -1,8 +1,8 @@
 # Backus–Naur Form (BNF) Examples
 
-These examples follow the handwritten notes, Examples 3.2–3.4 and the if-else grammar. Following Sebesta, *Concepts of Programming Languages* (12th ed.), Chapter 3, production rules use `→` and derivation steps use `=>`. Parse trees are represented as indented text. Crossed-out attempts are omitted or described separately.
+These examples follow the handwritten notes, Grammars 3.2–3.4 (numbered Examples 3.2–3.4 in the textbook) and the if-else grammar. Following Sebesta, *Concepts of Programming Languages* (12th ed.), Chapter 3, production rules use `→` and derivation steps use `=>`. Parse trees are represented as indented text. Crossed-out attempts are omitted or described separately.
 
-## 1. Example 3.2 — Assignment Grammar
+## 1. Grammar 3.2 — Assignment Grammar
 
 ### Grammar
 
@@ -131,7 +131,7 @@ Both derivations produce identical parse trees, corresponding to `B + (C * A)`. 
 
 Grammar 3.2 cannot generate this statement. The left operand of `+` must be an `<id>`, not a parenthesized expression.
 
-## 2. Example 3.3 — Ambiguous Expression Grammar
+## 2. Grammar 3.3 — Ambiguous Expression Grammar
 
 ```bnf
 <assign> → <id> = <expr>
@@ -278,7 +278,7 @@ Parse tree:
         └── )
 ```
 
-## 3. Example 3.4 — Unambiguous Grammar with Operator Precedence
+## 3. Grammar 3.4 — Unambiguous Grammar with Operator Precedence
 
 ```bnf
 <assign> → <id> = <expr>
