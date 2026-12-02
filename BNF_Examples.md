@@ -482,6 +482,10 @@ Java associates the `else` with the nearest eligible unmatched `if`, correspondi
 
 `<non_if_stmt>` represents any non-if statement in the notes.
 
+**Matched and unmatched statements.** A `<matched>` statement has no `if` waiting for an `else`. It can be a non-if statement, or an `if-else` whose two branches are both matched. An `<unmatched>` statement has at least one `if` still waiting for an `else`. That `if` can be the outer `if` itself or an `if` nested in a branch.
+
+The key rule is that an `if` with an `else` must have a `<matched>` then-branch. If an inner `if` in that branch is still unmatched, the grammar cannot attach the `else` to the outer `if`. This is how the grammar pairs each `else` with the nearest eligible unmatched `if`.
+
 Derivation of the same nested if statement:
 
 ```text
